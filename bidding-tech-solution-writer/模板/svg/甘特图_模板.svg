@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 460" width="100%" role="img">
+  <defs>
+    <marker id="diamond" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8">
+      <polygon points="5,0 10,5 5,10 0,5" fill="#D85A30"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: 'Microsoft YaHei','PingFang SC',sans-serif; }
+  </style>
+  <title>{{TITLE}}</title>
+  <desc>项目实施进度甘特图</desc>
+
+  <text x="340" y="30" text-anchor="middle" font-size="16" font-weight="500" fill="#0C447C">{{TITLE}}</text>
+
+  <!-- Month headers -->
+  {{MONTH_HEADERS}}
+
+  <!-- Horizontal grid lines -->
+  {{GRID_LINES}}
+
+  <!-- Task bars -->
+  {{TASK_BARS}}
+
+  <!-- Milestone markers -->
+  {{MILESTONES}}
+
+  <!-- Today line -->
+  {{TODAY_LINE}}
+
+  <!-- Legend -->
+  <text x="40" y="{{LEGEND_Y}}" font-size="11" fill="#444441">图例说明：</text>
+  <rect x="110" y="{{LEGEND_Y}}-11" width="14" height="14" rx="3" fill="#378ADD"/>
+  <text x="128" y="{{LEGEND_Y}}" font-size="11" fill="#5F5E5A">已完成</text>
+  <rect x="186" y="{{LEGEND_Y}}-11" width="14" height="14" rx="3" fill="#B5D4F4"/>
+  <text x="204" y="{{LEGEND_Y}}" font-size="11" fill="#5F5E5A">进行中</text>
+  <rect x="262" y="{{LEGEND_Y}}-11" width="14" height="14" rx="3" fill="#D3D1C7"/>
+  <text x="280" y="{{LEGEND_Y}}" font-size="11" fill="#5F5E5A">待开始</text>
+  <polygon points="346,{{LEGEND_Y}}-4 352,{{LEGEND_Y}}-11 358,{{LEGEND_Y}}-4 352,{{LEGEND_Y}}+3" fill="#D85A30"/>
+  <text x="364" y="{{LEGEND_Y}}" font-size="11" fill="#5F5E5A">里程碑</text>
+  <line x1="424" y1="{{LEGEND_Y}}-8" x2="444" y2="{{LEGEND_Y}}-8" stroke="#E24B4A" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="450" y="{{LEGEND_Y}}" font-size="11" fill="#5F5E5A">当前日期</text>
+
+</svg>

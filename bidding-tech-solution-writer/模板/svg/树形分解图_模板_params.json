@@ -1,0 +1,48 @@
+{
+  "template": "树形分解图_模板.svg",
+  "description": "树形分解图模板。用于绘制功能模块树、WBS任务分解、需求分解树等从根节点逐级展开的结构图。采用水平左根右叶或垂直上根下叶布局。",
+  "target_chapters": ["技术方案设计", "项目实施与进度管理"],
+  "variables": {
+    "TITLE": { "type": "string", "example": "XX市政务服务平台功能模块分解图" },
+    "HEIGHT": { "type": "number", "description": "SVG高度。垂直布局公式：60+l3_node_count*50+40" },
+    "ROOT_NODE": {
+      "type": "svg_fragments",
+      "description": "根节点（居中顶部）。格式：<rect x='290' y='50' width='100' height='40' rx='10' fill='#185FA5'/><text x='340' y='75' text-anchor='middle' font-size='13' fill='#FFF' font-weight='500'>{根节点名}</text>"
+    },
+    "L1_LINES": {
+      "type": "svg_fragments",
+      "description": "根节点到第1层的连接线。从根底部中心(340,90)引出→水平连杆→垂直下降到各L1节点。"
+    },
+    "L1_NODES": {
+      "type": "svg_fragments",
+      "description": "第1层节点（3-5个水平排列）。每个节点：<rect x='{cx-w/2}' y='140' width='{w}' height='38' rx='6' fill='{颜色}'/><text x='{cx}' y='163' text-anchor='middle' font-size='12' fill='#FFF' font-weight='500'>{名称}</text>。3节点时w=110、cx=[160,340,520]。4节点时w=100、cx=[100,240,440,580]。",
+      "colors_l1": ["#378ADD", "#0F6E56", "#854F0B", "#993C1D"]
+    },
+    "L2_LINES": {
+      "type": "svg_fragments",
+      "description": "L1到L2的连接线。每个L1节点向下连接其子节点。"
+    },
+    "L2_NODES": {
+      "type": "svg_fragments",
+      "description": "第2层子节点（叶子节点）。每个子节点：<rect x='{cx-40}' y='235' width='80' height='32' rx='6' fill='{浅色}' stroke='{边框}' stroke-width='0.5'/><text x='{cx}' y='255' text-anchor='middle' font-size='10' fill='{深色}'>{名称}</text>",
+      "y": 235,
+      "color_rules": "子节点使用对应L1节点颜色的浅色变体作为背景"
+    },
+    "L3_LINES": { "type": "svg_fragments", "optional": true },
+    "L3_NODES": { "type": "svg_fragments", "optional": true, "description": "第3层节点(可选，4级树时使用)。y=330, w=72, h=30" }
+  },
+  "layout": {
+    "type": "vertical_top_down",
+    "root": { "cx": 340, "y": 50, "h": 40 },
+    "l1_y": 132,
+    "l2_y": 218,
+    "l3_y": 290,
+    "connector_style": "straight_L",
+    "l1_box_w": 110,
+    "l2_box_w": 60,
+    "l2_spacing": 80,
+    "l1_spacing": 160,
+    "note": "L1节点4个时均匀分布在40-640之间(间距160px, cx=90/250/410/570)。L2每节点2个子节点(60px盒宽+80px间距=20px间隙)。所有连接线垂直段从父节点中心出发、横杆跨越子节点范围。"
+  },
+  "agent_instructions": "读取本JSON → 根据brief中的功能模块树确定节点结构 → L1层4个节点均匀分布(间距160px)→每个L1下2个L2子节点(60px盒/80px间距)→可选L3级→所有连接线垂直段从父节点中心出发(非左边缘)→替换模板占位符→输出完整SVG。盒宽不足时缩略文字(超4字截断)。"
+}

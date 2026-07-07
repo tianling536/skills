@@ -1,0 +1,61 @@
+{
+  "template": "甘特图_模板.svg",
+  "description": "甘特图模板。用于绘制项目进度计划、培训计划、实施计划等以时间为横轴的任务排布图。",
+  "target_chapters": ["项目实施与进度管理", "培训方案", "验收与交付计划"],
+  "variables": {
+    "TITLE": {
+      "type": "string",
+      "example": "XX项目整体实施进度计划",
+      "description": "图表标题，居顶居中"
+    },
+    "MONTH_HEADERS": {
+      "type": "svg_fragments",
+      "description": "月份表头行。从第1月到第N月，每列宽度=column_width（默认35px）。第一列起始x=210。格式：每列为<text x='{x}' y='65' text-anchor='middle' font-size='11' fill='#5F5E5A'>第{N}月</text>。同时生成竖网格线<line x1='{x}' y1='75' x2='{x}' y2='{grid_bottom}' stroke='#F1EFE8' stroke-width='0.5'/>",
+      "rules": "N=12个月时，column_width=35px，x起始=210。N≠12时重新计算：column_width=floor(425/N)，x_i=210+(i-0.5)*column_width"
+    },
+    "GRID_LINES": {
+      "type": "svg_fragments",
+      "description": "横向网格线。每个任务的y中心位置画一条横线。格式：<line x1='40' y1='{y_center}' x2='635' y2='{y_center}' stroke='#F1EFE8' stroke-width='0.5'/>"
+    },
+    "TASK_BARS": {
+      "type": "svg_fragments",
+      "description": "任务条。每个任务包含：左侧任务名+右侧进度条。任务名格式：<text x='195' y='{y_center}' text-anchor='end' font-size='12' fill='#2C2C2A'>{任务名称}</text>。进度条格式：<rect x='{bar_x}' y='{y_center-14}' width='{bar_width}' height='28' rx='6' fill='{颜色}'/>。颜色规则：状态=已完成→#378ADD；状态=进行中→#B5D4F4（加一个已完成的实色段）；状态=待开始→#D3D1C7。bar_x=210+start_month*column_width，bar_width=duration*column_width",
+      "examples": [
+        "需求调研：start=0, duration=1.5, status=done → bar_x=210, width=52, fill=#378ADD",
+        "系统设计：start=1.5, duration=2, status=done → bar_x=263, width=70, fill=#378ADD",
+        "开发测试：start=3.5, duration=4, status=in_progress(前2月完成,后2月进行中) → 需要分段画",
+        "部署实施：start=7.5, duration=2, status=pending → bar_x=473, width=70, fill=#D3D1C7",
+        "试运行：start=9.5, duration=1.5, status=pending → bar_x=543, width=52, fill=#D3D1C7",
+        "项目验收：start=11, duration=1, status=pending → bar_x=595, width=35, fill=#D3D1C7"
+      ]
+    },
+    "MILESTONES": {
+      "type": "svg_fragments",
+      "optional": true,
+      "description": "里程碑标记。格式：<polygon points='{cx},{cy-5} {cx+6},{cy} {cx},{cy+5} {cx-6},{cy}' fill='#D85A30'/>。下方标注：<text x='{cx}' y='{cy+16}' text-anchor='middle' font-size='10' fill='#D85A30'>{名称}</text>。cx=210+month*column_width",
+      "example": "<polygon points='245,68 251,73 245,78 239,73' fill='#D85A30'/><text x='245' y='90' text-anchor='middle' font-size='10' fill='#D85A30'>需求确认</text>"
+    },
+    "TODAY_LINE": {
+      "type": "svg_fragments",
+      "optional": true,
+      "description": "当前日期竖线。cx=210+today_month*column_width。格式：<line x1='{cx}' y1='55' x2='{cx}' y2='{grid_bottom}' stroke='#E24B4A' stroke-width='1.5' stroke-dasharray='4,3'/>"
+    },
+    "LEGEND_Y": {
+      "type": "number",
+      "description": "图例区的y坐标，根据总任务数动态计算。公式：LEGEND_Y=75+task_count*50+20"
+    }
+  },
+  "defaults": {
+    "month_count": 12,
+    "task_count": 6,
+    "column_width": 35,
+    "time_area_start_x": 210,
+    "task_label_x": 195,
+    "task_row_height": 50,
+    "bar_height": 28,
+    "first_task_y": 90,
+    "grid_top_y": 75,
+    "grid_bottom_formula": "75 + task_count * 50"
+  },
+  "agent_instructions": "读取本JSON → 根据brief中的实施计划确定任务列表和时长 → 计算每个任务的bar_x和bar_width → 生成MONTH_HEADERS/GRID_LINES/TASK_BARS/MILESTONES片段 → 替换模板SVG中的{{占位符}} → 输出完整SVG。进度条分段逻辑：如果in_progress任务，画两段：已完成部分fill=#378ADD(实色)，剩余部分fill=#B5D4F4(浅色)。"
+}

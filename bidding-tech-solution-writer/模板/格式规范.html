@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>政府采购投标文件格式规范</title>
+<style>
+body { font-family: 仿宋, FangSong, serif; font-size: 14pt; line-height: 1.5; color: #000; }
+h1 { font-family: 黑体, SimHei, sans-serif; font-size: 18pt; }
+h2 { font-family: 黑体, SimHei, sans-serif; font-size: 16pt; }
+h3 { font-family: 黑体, SimHei, sans-serif; font-size: 15pt; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #000; padding: 4px 8px; font-size: 11pt; }
+th { background: #E8E8E8; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h1>政府采购投标文件格式规范</h1>
+
+<h2>一、页面设置</h2>
+<table>
+<tr><th>项目</th><th>规格</th></tr>
+<tr><td>纸张</td><td>A4（210mm × 297mm）</td></tr>
+<tr><td>页边距-上下</td><td>2.54cm</td></tr>
+<tr><td>页边距-左右</td><td>3.17cm</td></tr>
+<tr><td>页眉距边界</td><td>1.5cm</td></tr>
+<tr><td>页脚距边界</td><td>1.75cm</td></tr>
+</table>
+
+<h2>二、字体字号</h2>
+<table>
+<tr><th>元素</th><th>字体</th><th>字号</th><th>颜色</th></tr>
+<tr><td>正文</td><td>仿宋_GB2312</td><td>14pt（三号）</td><td>#000000</td></tr>
+<tr><td>一级标题 H1</td><td>黑体</td><td>18pt（小二号）</td><td>#000000</td></tr>
+<tr><td>二级标题 H2</td><td>黑体</td><td>16pt（三号加大）</td><td>#000000</td></tr>
+<tr><td>三级标题 H3</td><td>黑体</td><td>15pt</td><td>#000000</td></tr>
+<tr><td>表格正文</td><td>仿宋_GB2312</td><td>11pt（小四号）</td><td>#000000</td></tr>
+<tr><td>表头</td><td>黑体</td><td>11pt（小四号）</td><td>#000000</td></tr>
+<tr><td>图注/表注</td><td>仿宋_GB2312</td><td>10pt（五号）</td><td>#000000</td></tr>
+<tr><td>页眉页脚</td><td>仿宋_GB2312</td><td>9pt（小五号）</td><td>#000000</td></tr>
+</table>
+
+<h2>三、段落格式</h2>
+<table>
+<tr><th>项目</th><th>规格</th></tr>
+<tr><td>首行缩进</td><td>2字符（正文段落）</td></tr>
+<tr><td>行间距</td><td>1.5倍行距</td></tr>
+<tr><td>段前距</td><td>0行（正文）/ 0.5行（标题）</td></tr>
+<tr><td>段后距</td><td>0行（正文）/ 0.5行（标题）</td></tr>
+<tr><td>标题编号</td><td>第X章 → X.1 → X.1.1 → X.1.1.1（最多四级）</td></tr>
+</table>
+
+<h2>四、图片规范</h2>
+<table>
+<tr><th>项目</th><th>规格</th></tr>
+<tr><td>宽度</td><td>5.5英寸（约14cm），居中对齐</td></tr>
+<tr><td>格式</td><td>PNG（位图）/ SVG转PNG嵌入</td></tr>
+<tr><td>图注位置</td><td>图片下方，居中</td></tr>
+<tr><td>图注格式</td><td>"图X-X 标题名称"，仿宋10pt居中</td></tr>
+<tr><td>编号规则</td><td>按章编号：图1-1, 图1-2, 图2-1...</td></tr>
+</table>
+
+<h2>五、表格规范</h2>
+<table>
+<tr><th>项目</th><th>规格</th></tr>
+<tr><td>边框</td><td>全边框（上下左右及内部网格线），线宽0.5pt</td></tr>
+<tr><td>表头底色</td><td>#E8E8E8（浅灰）</td></tr>
+<tr><td>表头字体</td><td>黑体，加粗，居中</td></tr>
+<tr><td>单元格字体</td><td>仿宋_GB2312，11pt</td></tr>
+<tr><td>表注位置</td><td>表格上方，居中</td></tr>
+<tr><td>表注格式</td><td>"表X-X 标题名称"，仿宋10pt居中</td></tr>
+<tr><td>编号规则</td><td>按章编号：表1-1, 表1-2, 表2-1...</td></tr>
+</table>
+
+<h2>六、页眉页脚</h2>
+<table>
+<tr><th>项目</th><th>内容</th></tr>
+<tr><td>页眉</td><td>项目名称 + "投标文件"，居中，仿宋9pt</td></tr>
+<tr><td>页脚</td><td>页码，格式"第 X 页 共 Y 页"，居中，仿宋9pt</td></tr>
+<tr><td>页码起始</td><td>正文从第1页开始编号</td></tr>
+</table>
+
+<h2>七、SVG图表转换说明</h2>
+<p>SVG模板文件通过 <code>svg_tmpl_to_png.py</code> 转换为PNG后嵌入docx。转换参数：</p>
+<ul>
+<li>输出分辨率：DPI=200</li>
+<li>输出宽度：与图片规范一致（5.5英寸）</li>
+<li>背景色：白色（#FFFFFF）</li>
+<li>字体嵌入：转换时确保中文字体正确渲染</li>
+</ul>
+
+</body>
+</html>

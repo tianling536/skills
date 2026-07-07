@@ -1,0 +1,53 @@
+{
+  "template": "架构图_分层堆叠.svg",
+  "description": "分层堆叠架构图模板。用于绘制政府IT项目的总体技术架构、安全体系架构、等保合规层级等场景。",
+  "target_chapters": ["总体技术架构", "安全体系设计", "系统架构设计"],
+  "variables": {
+    "TITLE": {
+      "type": "string",
+      "example": "XX市智慧政务平台总体技术架构图",
+      "description": "图表标题，居顶居中"
+    },
+    "LAYER1_LABEL": {
+      "type": "string",
+      "example": "用户交互层",
+      "description": "第1层（最顶层）的名称"
+    },
+    "LAYER1_ITEMS": {
+      "type": "svg_fragments",
+      "count": "3-5",
+      "description": "第1层子项。每个子项为：<rect>+<text>，宽度106px、高度44px、rx=6。自动按106+12间距排列",
+      "example": "<rect x='175' y='65' width='106' height='44' rx='6' fill='#FFFFFF' stroke='#85B7EB' stroke-width='0.5'/><text x='228' y='87' text-anchor='middle' font-size='12' fill='#042C53'>政务服务门户</text>"
+    },
+    "LAYER2_LABEL": { "type": "string", "example": "业务应用层" },
+    "LAYER2_ITEMS": { "type": "svg_fragments", "count": "3-5" },
+    "LAYER3_LABEL": { "type": "string", "example": "数据服务层" },
+    "LAYER3_ITEMS": { "type": "svg_fragments", "count": "3-5" },
+    "LAYER4_LABEL": { "type": "string", "example": "基础设施层" },
+    "LAYER4_ITEMS": { "type": "svg_fragments", "count": "3-5" },
+    "LAYER5_LABEL": { "type": "string", "example": "物联感知层" },
+    "LAYER5_ITEMS": { "type": "svg_fragments", "count": "2-4" },
+    "SIDE_LEFT": {
+      "type": "vertical_text",
+      "optional": true,
+      "label": "标准规范体系",
+      "description": "左侧贯穿标注。使用垂直逐字排列（非旋转），每个字符独立<text>标签，y坐标递增20px。6个汉字时起始y=219，间距20px。字符居中于x=21。",
+      "format": "<text x='21' y='219' text-anchor='middle' font-size='12' fill='#534AB7'>标</text>\n<text x='21' y='239' text-anchor='middle' font-size='12' fill='#534AB7'>准</text>\n..."
+    },
+    "SIDE_RIGHT": {
+      "type": "vertical_text",
+      "optional": true,
+      "label": "安全保障体系",
+      "description": "右侧贯穿标注。格式与SIDE_LEFT相同，x=659，字符色#D4537E。",
+      "format": "<text x='659' y='219' text-anchor='middle' font-size='12' fill='#D4537E'>安</text>\n<text x='659' y='239' text-anchor='middle' font-size='12' fill='#D4537E'>全</text>\n..."
+    }
+  },
+  "layer_colors": {
+    "LAYER1": { "bg": "#E6F1FB", "border": "#B5D4F4", "label_bg": "#185FA5", "item_stroke": "#85B7EB", "item_text": "#042C53" },
+    "LAYER2": { "bg": "#E1F5EE", "border": "#9FE1CB", "label_bg": "#0F6E56", "item_stroke": "#5DCAA5", "item_text": "#04342C" },
+    "LAYER3": { "bg": "#FAEEDA", "border": "#FAC775", "label_bg": "#854F0B", "item_stroke": "#EF9F27", "item_text": "#412402" },
+    "LAYER4": { "bg": "#EAF3DE", "border": "#C0DD97", "label_bg": "#3B6D11", "item_stroke": "#97C459", "item_text": "#173404" },
+    "LAYER5": { "bg": "#FAECE7", "border": "#F5C4B3", "label_bg": "#993C1D", "item_stroke": "#F0997B", "item_text": "#4A1B0C" }
+  },
+  "agent_instructions": "读取本JSON → 根据brief中的项目信息填充变量 → 用填充后的值替换模板SVG中的{{占位符}} → 输出完整SVG到章节HTML中。每层子项数量3-5个，子项宽度根据数量自适应（4项=106px、5项=86px、3项=145px）。层数固定5层——如果实际架构层数不足5层，将相近的层合并；如果超过5层，合并最底层或最顶层。"
+}

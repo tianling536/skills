@@ -1,0 +1,47 @@
+{
+  "template": "对比矩阵图_模板.svg",
+  "description": "对比矩阵图模板。用于技术选型对比、产品方案对比等需要多维度横向评估的场景。采用色块热力矩阵+文字评分的复合展示方式。",
+  "target_chapters": ["技术方案设计", "系统架构设计"],
+  "variables": {
+    "TITLE": { "type": "string", "example": "XX项目数据库选型对比分析" },
+    "HEIGHT": { "type": "number", "default": 380, "description": "SVG高度。公式：70 + (dimension_count+1)*row_height + 40 + 60" },
+    "TABLE_HEADER": {
+      "type": "svg_fragments",
+      "description": "表头行。第1列=对比维度(160px宽)，后续列=对比方案(每列120px)。格式：各列的<rect>+<text>。列1蓝色底#185FA5→文字白色，方案列深灰色底#5F5E5A→文字白色。",
+      "example": "<rect x='40' y='50' width='160' height='36' rx='4' fill='#185FA5'/><text x='120' y='72' text-anchor='middle' font-size='12' fill='#FFF' font-weight='500'>对比维度</text><rect x='208' y='50' width='120' height='36' rx='4' fill='#5F5E5A'/><text x='268' y='72' text-anchor='middle' font-size='12' fill='#FFF' font-weight='500'>方案A</text>..."
+    },
+    "TABLE_ROWS": {
+      "type": "svg_fragments",
+      "description": "数据行。每行一个对比维度。格式：dimension_count行，行高row_height=44px，第一行y=92，后续递增44。每行的维度名左侧对齐，分值格根据分数着色。",
+      "scoring_rules": {
+        "5分(最优)": { "fill": "#1D9E75", "text": "★★★★★", "text_color": "#FFF" },
+        "4分(优秀)": { "fill": "#97C459", "text": "★★★★", "text_color": "#173404" },
+        "3分(良好)": { "fill": "#FAC775", "text": "★★★", "text_color": "#412402" },
+        "2分(一般)": { "fill": "#F0997B", "text": "★★", "text_color": "#4A1B0C" },
+        "1分(较差)": { "fill": "#F09595", "text": "★", "text_color": "#501313" }
+      },
+      "row_format": "每行：<rect x='40' y='{y}' width='160' height='42' rx='0' fill='#F1EFE8'/><text x='120' y='{y+26}' text-anchor='middle' font-size='12' fill='#2C2C2A'>{维度名}</text>。然后每个方案格：<rect x='{208+(col-1)*128}' y='{y}' width='120' height='42' rx='4' fill='{分数对应颜色}'/><text x='{268+(col-1)*128}' y='{y+26}' text-anchor='middle' font-size='11' fill='{文字色}'>{星级}</text>。col=1,2,3,4",
+      "highlight_column": "推荐方案列加蓝色边框：stroke='#378ADD' stroke-width='1.5'"
+    },
+    "CONCLUSION": {
+      "type": "svg_fragments",
+      "description": "底部结论文字。格式：<text x='40' y='{conclusion_y}' font-size='12' fill='#0C447C' font-weight='500'>【选型结论】</text><text x='40' y='{conclusion_y+20}' font-size='12' fill='#2C2C2A'>基于以上对比分析，本项目推荐采用方案{X}，理由：...</text>",
+      "y_calculation": "conclusion_y = 50 + (dimension_count+1)*44 + 30"
+    }
+  },
+  "defaults": {
+    "column_count": 5,
+    "dimension_count": 6,
+    "row_height": 44,
+    "first_row_y": 92,
+    "col_widths": [160, 120, 120, 120, 120],
+    "col_starts": [40, 208, 336, 464, 592],
+    "dimension_label_center_x": 120,
+    "color_5": { "fill": "#1D9E75", "text": "#FFF" },
+    "color_4": { "fill": "#97C459", "text": "#173404" },
+    "color_3": { "fill": "#FAC775", "text": "#412402" },
+    "color_2": { "fill": "#F0997B", "text": "#4A1B0C" },
+    "color_1": { "fill": "#F09595", "text": "#501313" }
+  },
+  "agent_instructions": "读取本JSON → 根据brief中的技术选型分析确定：对比维度(4-8个)、对比方案(3-5个)、每个方案的各维度评分 → 按defaults中的行列布局生成表头和数据行 → 评分用1-5分制，对应5种颜色 → 生成选型结论文字 → 替换模板中的{{占位符}} → 输出完整SVG。推荐方案列用蓝色边框高亮。"
+}

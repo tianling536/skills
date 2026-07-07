@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" width="100%" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5"
+      markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#378ADD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="8" refY="5"
+      markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: 'Microsoft YaHei','PingFang SC',sans-serif; }
+  </style>
+  <title>{{TITLE}}</title>
+  <desc>系统接口关系图</desc>
+
+  <text x="340" y="30" text-anchor="middle" font-size="16" font-weight="500" fill="#0C447C">{{TITLE}}</text>
+
+  <!-- Central node -->
+  {{CENTRAL_NODE}}
+
+  <!-- Satellite nodes -->
+  {{SATELLITE_NODES}}
+
+  <!-- Connection lines with labels -->
+  {{CONNECTIONS}}
+
+  <!-- Legend -->
+  {{LEGEND}}
+
+</svg>

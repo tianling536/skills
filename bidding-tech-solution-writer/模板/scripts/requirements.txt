@@ -1,0 +1,14 @@
+# bidding-tech-solution-writer Skill — Python 依赖清单
+# 用法：pip install -r requirements.txt
+# 或在 WorkBuddy 环境中用 managed venv：
+#   C:\Users\<user>\.workbuddy\binaries\python\envs\default\Scripts\pip install -r requirements.txt
+
+# ── 核心依赖（必需） ──
+python-docx>=0.8.11      # DOCX 读写（md_to_docx.py, 附件模板填充, 字数自检）
+openpyxl>=3.1.0          # XLSX 读写（投标人信息表读取, 报价表生成）
+pdfplumber>=0.9.0        # PDF 文本提取（招标文件解析, PDF附件模板提取）
+Pillow>=10.0.0           # 图片处理 + PNG 渲染（svg_tmpl_to_png.py 后端）
+
+# ── 可选依赖（增强功能） ──
+# resvg_py>=0.20.0        # SVG→PNG 渲染（fill_svg.py 后端, 仅需时安装）
+# cairosvg>=2.6.0         # SVG→PNG 备选后端（md_to_docx.py 内联SVG支持, 需系统cairo库）

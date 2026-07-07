@@ -1,0 +1,47 @@
+{
+  "template": "节点拓扑部署_模板.svg",
+  "description": "节点拓扑部署图模板。用于绘制服务器部署拓扑、网络架构、云资源分布等场景。支持4个安全区域，每区含若干设备节点。",
+  "target_chapters": ["系统部署方案", "总体技术架构"],
+  "variables": {
+    "TITLE": { "type": "string", "example": "XX市政务服务平台部署拓扑图" },
+    "ZONE_BG": {
+      "type": "svg_fragments",
+      "description": "区域背景色块。4个区：互联网接入区、安全隔离区、核心业务区、数据存储区。每区为圆角矩形：<rect x='{x}' y='{y}' width='{w}' height='{h}' rx='12' fill='{颜色}' opacity='0.1'/>",
+      "defaults": [
+        {"name":"互联网接入区", "x":40, "y":55, "w":600, "h":70, "color":"#378ADD"},
+        {"name":"安全隔离区", "x":40, "y":145, "w":600, "h":70, "color":"#E24B4A"},
+        {"name":"核心业务区", "x":40, "y":235, "w":600, "h":90, "color":"#1D9E75"},
+        {"name":"数据存储区", "x":40, "y":345, "w":600, "h":70, "color":"#854F0B"}
+      ]
+    },
+    "ZONE_LABELS": {
+      "type": "svg_fragments",
+      "description": "区域名称标签。每个区域左上角标注：<text x='{x+12}' y='{y+20}' font-size='12' fill='{颜色}' font-weight='500'>{名称}</text>"
+    },
+    "DEVICE_NODES": {
+      "type": "svg_fragments",
+      "description": "设备节点。每个节点：<rect x='{x}' y='{y}' width='{w}' height='{h}' rx='6' fill='#FFF' stroke='{颜色}' stroke-width='0.5'/><text x='{cx}' y='{cy}' text-anchor='middle' font-size='11' fill='#2C2C2A'>{设备名}</text>。设备类型可加小图标前缀文字",
+      "typologies": {
+        "server": {"w":95, "h":40, "prefix":"[服] "},
+        "network": {"w":85, "h":36, "prefix":"[网] "},
+        "storage": {"w":95, "h":40, "prefix":"[存] "},
+        "firewall": {"w":90, "h":50, "prefix":"", "special":"防火墙用稍高矩形+内部横向线表示"}
+      },
+      "max_per_zone": 5,
+      "spacing": 30
+    },
+    "CONNECTIONS": {
+      "type": "svg_fragments",
+      "description": "设备间连线。格式：<line x1='{x1}' y1='{y1}' x2='{x2}' y2='{y2}' stroke='#888780' stroke-width='0.5'/>。区与区之间通过防火墙节点连接"
+    },
+    "FIREWALLS": {
+      "type": "svg_fragments",
+      "description": "防火墙节点。位于区域边界。格式：<rect x='{x}' y='{y}' width='90' height='50' rx='4' fill='#FCEBEB' stroke='#E24B4A' stroke-width='1'/><line x1='{x+15}' y1='{y+25}' x2='{x+75}' y2='{y+25}' stroke='#E24B4A' stroke-width='0.5'/><text x='{cx}' y='{cy+18}' text-anchor='middle' font-size='11' fill='#501313'>防火墙</text>"
+    }
+  },
+  "defaults": {
+    "zone_count": 4,
+    "device_max_total": 16
+  },
+  "agent_instructions": "读取本JSON → 根据brief中的网络/部署设计确定4个安全区域及其设备列表 → 为每区生成背景+标签+设备节点 → 绘制设备间连线 → 在区域边界插入防火墙节点 → 替换模板中的{{占位符}} → 输出完整SVG。每区设备不超过5个，超过则合并同类设备(如'Web服务器×3')。"
+}

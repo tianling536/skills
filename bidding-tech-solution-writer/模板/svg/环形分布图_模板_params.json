@@ -1,0 +1,10 @@
+{
+    "title": "项目资源分配",
+    "items": [
+        {"label": "硬件设备", "value": 35, "color": "#4472C4"},
+        {"label": "软件开发", "value": 25, "color": "#548235"},
+        {"label": "展陈设计", "value": 20, "color": "#BF8F00"},
+        {"label": "安装调试", "value": 15, "color": "#C55A11"},
+        {"label": "运维服务", "value": 5, "color": "#7030A0"}
+    ]
+}

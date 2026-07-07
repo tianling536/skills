@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 {{HEIGHT}}" width="100%" role="img">
+  <style>
+    text { font-family: 'Microsoft YaHei','PingFang SC',sans-serif; }
+  </style>
+  <title>{{TITLE}}</title>
+  <desc>功能模块树形分解图</desc>
+
+  <text x="340" y="30" text-anchor="middle" font-size="16" font-weight="500" fill="#0C447C">{{TITLE}}</text>
+
+  <!-- Root node -->
+  {{ROOT_NODE}}
+
+  <!-- Level 1 branching lines -->
+  {{L1_LINES}}
+
+  <!-- Level 1 nodes -->
+  {{L1_NODES}}
+
+  <!-- Level 2 branching lines -->
+  {{L2_LINES}}
+
+  <!-- Level 2 nodes -->
+  {{L2_NODES}}
+
+  <!-- Level 3 branching lines (optional) -->
+  {{L3_LINES}}
+
+  <!-- Level 3 nodes (optional) -->
+  {{L3_NODES}}
+
+</svg>

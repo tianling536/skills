@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360" width="100%" role="img">
+  <style>
+    text { font-family: 'Microsoft YaHei','PingFang SC',sans-serif; }
+  </style>
+  <title>{{TITLE}}</title>
+  <desc>项目团队组织架构图</desc>
+
+  <text x="340" y="30" text-anchor="middle" font-size="16" font-weight="500" fill="#0C447C">{{TITLE}}</text>
+
+  <!-- Root node -->
+  <rect x="{{ROOT_X}}" y="{{ROOT_Y}}" width="{{ROOT_W}}" height="40" rx="8" fill="#185FA5"/>
+  <text x="{{ROOT_CX}}" y="{{ROOT_TEXT_Y}}" text-anchor="middle" font-size="13" fill="#FFF" font-weight="500">{{ROOT_LABEL}}</text>
+
+  <!-- Level 1 connectors -->
+  {{L1_CONNECTORS}}
+
+  <!-- Level 1 nodes (groups) -->
+  {{L1_NODES}}
+
+  <!-- Level 2 connectors -->
+  {{L2_CONNECTORS}}
+
+  <!-- Level 2 nodes (members) -->
+  {{L2_NODES}}
+
+  <!-- Summary bar -->
+  {{SUMMARY_BAR}}
+
+</svg>

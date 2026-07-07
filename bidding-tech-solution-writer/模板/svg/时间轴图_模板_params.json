@@ -1,0 +1,12 @@
+{
+    "title": "项目里程碑时间轴",
+    "milestones": [
+        {"label": "项目启动", "date": "W1", "color": "#4472C4", "detail": "组建团队、现场踏勘"},
+        {"label": "方案设计", "date": "W3", "color": "#548235", "detail": "展陈方案评审通过"},
+        {"label": "设备采购", "date": "W6", "color": "#BF8F00", "detail": "设备到货验收"},
+        {"label": "展项安装", "date": "W10", "color": "#C55A11", "detail": "全部展项安装完成"},
+        {"label": "试运行", "date": "W13", "color": "#7030A0", "detail": "试运行稳定"},
+        {"label": "验收交付", "date": "W15", "color": "#2F5496", "detail": "通过验收"}
+    ],
+    "height": 320
+}

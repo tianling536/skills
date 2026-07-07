@@ -1,0 +1,65 @@
+{
+  "template": "组织架构树_模板.svg",
+  "description": "组织架构树模板。用于绘制项目团队架构、运维服务组织等层级人员结构图。支持1名根节点+3个小组+每组2-3名成员的标准3层结构。",
+  "target_chapters": ["项目实施与进度管理", "售后服务方案"],
+  "variables": {
+    "TITLE": {
+      "type": "string",
+      "example": "XX市智慧政务平台项目团队组织架构"
+    },
+    "ROOT_X": { "type": "number", "default": 280, "description": "根节点矩形x坐标。root_width=120时自动居中于340" },
+    "ROOT_Y": { "type": "number", "default": 50 },
+    "ROOT_W": { "type": "number", "default": 120 },
+    "ROOT_CX": { "type": "number", "default": 340, "description": "根节点中心x" },
+    "ROOT_TEXT_Y": { "type": "number", "default": 75, "description": "根节点文字y坐标（y+25）" },
+    "ROOT_LABEL": { "type": "string", "example": "项目经理：张三", "description": "根节点文字，建议格式：角色：姓名" },
+    "L1_CONNECTORS": {
+      "type": "svg_fragments",
+      "description": "根节点到3个小组的连接线。固定格式：从根节点底部(340,ROOT_Y+40)垂直下降18px到y=ROOT_Y+58 → 水平线从第1组中心到第3组中心 → 3条垂直线下降到各组顶部y=140。如果组数≠3，调整水平线起止点。",
+      "example": "<line x1='340' y1='90' x2='340' y2='118' stroke='#444441' stroke-width='0.5'/><line x1='160' y1='118' x2='520' y2='118' stroke='#444441' stroke-width='0.5'/><line x1='160' y1='118' x2='160' y2='138' stroke='#444441' stroke-width='0.5'/><line x1='340' y1='118' x2='340' y2='138' stroke='#444441' stroke-width='0.5'/><line x1='520' y1='118' x2='520' y2='138' stroke='#444441' stroke-width='0.5'/>"
+    },
+    "L1_NODES": {
+      "type": "svg_fragments",
+      "description": "第1层小组节点（3个）。每个节点格式：<rect x='{cx-55}' y='140' width='110' height='38' rx='6' fill='{颜色}'/><text x='{cx}' y='163' text-anchor='middle' font-size='12' fill='#FFF' font-weight='500'>{组名}</text>。3组配色：技术类#0F6E56、实施类#854F0B、质量类#3B6D11",
+      "default_positions": [
+        {"cx": 160, "label": "技术方案组", "color": "#0F6E56"},
+        {"cx": 340, "label": "项目实施组", "color": "#854F0B"},
+        {"cx": 520, "label": "质量保障组", "color": "#3B6D11"}
+      ]
+    },
+    "L2_CONNECTORS": {
+      "type": "svg_fragments",
+      "description": "第1层到第2层成员的连接线。每组一个独立连接器：从组底部(178)→垂直下降到210→水平线跨越该组所有成员→垂直线下降到230。",
+      "example": "组1(3成员,中心x=55,155,255)：<line x1='105' y1='178' x2='105' y2='210' stroke='#444441' stroke-width='0.5'/><line x1='55' y1='210' x2='255' y2='210' stroke='#444441' stroke-width='0.5'/><line x1='55' y1='210' x2='55' y2='230' stroke='#444441' stroke-width='0.5'/><line x1='155' y1='210' x2='155' y2='230' stroke='#444441' stroke-width='0.5'/><line x1='255' y1='210' x2='255' y2='230' stroke='#444441' stroke-width='0.5'/>"
+    },
+    "L2_NODES": {
+      "type": "svg_fragments",
+      "description": "第2层成员节点。每个节点格式：<rect x='{cx-40}' y='232' width='80' height='32' rx='6' fill='{浅色背景}' stroke='{边框色}' stroke-width='0.5'/><text x='{cx}' y='252' text-anchor='middle' font-size='11' fill='{深色文字}'>{角色}</text>。每个组的成员使用该组的浅色版本作为背景。",
+      "color_rules": {
+        "技术方案组": {"bg": "#E1F5EE", "border": "#9FE1CB", "text": "#04342C"},
+        "项目实施组": {"bg": "#FAEEDA", "border": "#FAC775", "text": "#412402"},
+        "质量保障组": {"bg": "#EAF3DE", "border": "#C0DD97", "text": "#173404"}
+      }
+    },
+    "SUMMARY_BAR": {
+      "type": "svg_fragments",
+      "optional": true,
+      "description": "底部人员汇总。格式：<text x='40' y='320' font-size='11' fill='#444441'>人员总计：</text> + 各组的色块+人数 + 总计",
+      "example": "<text x='40' y='320' font-size='11' fill='#444441'>人员总计：</text><rect x='120' y='309' width='14' height='14' rx='3' fill='#185FA5'/><text x='138' y='320' font-size='11' fill='#5F5E5A'>项目经理×1</text>..."
+    }
+  },
+  "layout_defaults": {
+    "root": { "cx": 340, "y": 50, "w": 120, "h": 40 },
+    "l1_nodes": [
+      { "cx": 160, "y": 140, "w": 110, "h": 38 },
+      { "cx": 340, "y": 140, "w": 110, "h": 38 },
+      { "cx": 520, "y": 140, "w": 110, "h": 38 }
+    ],
+    "l2_nodes_y": 232,
+    "l2_node_w": 80,
+    "l2_node_h": 32,
+    "member_spacing": 100,
+    "summary_y": 320
+  },
+  "agent_instructions": "读取本JSON → 根据brief中的人员配置确定：项目经理姓名、3个小组名称、每组成员数量及角色 → 按layout_defaults中的坐标模板生成所有节点和连接线 → L2成员间水平间距100px(80px盒子+20px间隙)避免重叠 → 替换模板SVG中的{{占位符}} → 输出完整SVG。组数和成员数可调整（1-3组、每组1-4人），2人组间距100px、3人组间距100px。每个组的L2成员中心排列公式：以组中心为基准，成员间距100px(即80px盒子+20px间隙)。"
+}

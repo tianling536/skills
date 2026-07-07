@@ -1,0 +1,36 @@
+{
+  "template": "流程图_纵向.svg",
+  "description": "纵向流程图模板。用于绘制业务流程、数据采集流程、应急响应流程、审批流程等自上而下的步骤序列。",
+  "target_chapters": ["项目理解与需求分析", "技术方案设计", "售后服务方案"],
+  "variables": {
+    "TITLE": { "type": "string", "example": "XX市政务服务平台应急响应流程图" },
+    "HEIGHT": { "type": "number", "default": 500, "description": "SVG高度，根据节点数量和间距动态计算。公式：60 + node_count*70 + 40" },
+    "FLOW_NODES": {
+      "type": "svg_fragments",
+      "description": "流程动作节点。每个节点格式：圆角矩形+文字。主路径节点居中x=340。格式：<rect x='{340-w/2}' y='{y}' width='{w}' height='44' rx='10' fill='#E6F1FB' stroke='#85B7EB' stroke-width='0.5'/><text x='340' y='{y+27}' text-anchor='middle' font-size='12' fill='#042C53'>{步骤名}</text>。节点之间用箭头连接：<line x1='340' y1='{y+44}' x2='340' y2='{next_y}' stroke='#378ADD' stroke-width='1' marker-end='url(#arrow)'/>",
+      "dimensions": "w=220（宽标签）或 w=320（长标签），y=60+(i-1)*70。node_count=6时默认y=[60,130,200,270,340,410]"
+    },
+    "BRANCH_NODES": {
+      "type": "svg_fragments",
+      "optional": true,
+      "description": "条件分支节点。菱形判断框：<polygon points='340,{cy-28} {340+44},{cy} 340,{cy+28} {340-44},{cy}' fill='#FAEEDA' stroke='#EF9F27' stroke-width='0.5'/><text x='340' y='{cy+5}' text-anchor='middle' font-size='12' fill='#412402'>{条件}</text>。分支标签：<text x='{分支x}' y='{分支y}' text-anchor='middle' font-size='11' fill='#5F5E5A'>是/否</text>"
+    },
+    "LANE_LABELS": {
+      "type": "svg_fragments",
+      "optional": true,
+      "description": "左侧泳道标注（可选）。如标注不同责任部门。格式：淡色竖条+角色名。"
+    }
+  },
+  "defaults": {
+    "node_width": 280,
+    "node_height": 44,
+    "node_rx": 10,
+    "center_x": 340,
+    "first_y": 60,
+    "spacing": 70,
+    "color_action": { "bg": "#E6F1FB", "border": "#85B7EB", "text": "#042C53" },
+    "color_decision": { "bg": "#FAEEDA", "border": "#EF9F27", "text": "#412402" },
+    "color_alert": { "bg": "#FCEBEB", "border": "#F09595", "text": "#501313" }
+  },
+  "agent_instructions": "读取本JSON → 根据brief中的流程描述确定步骤列表(4-8步)和分支条件 → 按defaults中的坐标生成所有节点+箭头 → 分支节点用菱形，紧急/警告节点用红色系 → 替换模板中的{{占位符}} → 输出完整SVG。主流程始终居中对齐x=340。"
+}
